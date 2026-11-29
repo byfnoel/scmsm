@@ -2,5 +2,20 @@
 name = "scmsm"
 version = "0.1.0"
 edition = "2024"
+author = "Francisco Noel"
+license = "Apache-2.0 OR MIT"
+description = "IoT Monitoring tool"
+readme = "README.md"
+homepage = "https://github.com/byfnoel/scmsm"
+repository = "https://github.com/byfnoel/scmsm"
+keywords = ["iot", "monitoring", "rust", "security"]
 
 [dependencies]
+tracing = "0.1.44"
+tokio = "1.54.1"
+axum = "0.8.9"
+rppal = { version = "0.22.1", features = ["hal"] }
+
+
+[build]
+target = "armv7-unknown-linux-gnueabihf"
