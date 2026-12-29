@@ -29,18 +29,24 @@ npm run dev
 The local database is created from `data/schema.sql` by default. A saved
 database is optional; it is not required to build or run a fresh installation.
 
-## Use your private database (optional)
+## Separate private database repository (optional)
 
-The private `byfnoel/scmsm-db` repository is only accessible to its authorized
-users. To use a saved database locally, keep its checkout beside this public
-repository and store the database file as `scmsm.db` at the private repository
-root:
+[`byfnoel/scmsm-db`](https://github.com/byfnoel/scmsm-db) is a separate private
+GitHub repository for the project's private database data. It is not part of
+this public source repository, and only accounts granted access can clone it.
+A database is optional for building: a fresh local database is created from
+`data/schema.sql`.
+
+To combine the public project with your private database for local use, keep
+both checkouts side by side. The private repository should contain `scmsm.db`
+at its root:
 
 ```sh
 git clone git@github.com:byfnoel/scmsm-db.git ../scmsm-db
 SCMSM_DATABASE_URL="sqlite://../scmsm-db/scmsm.db" npm run dev
 ```
 
-The database checkout stays outside this repository so it cannot be committed
-accidentally. Never put its contents, credentials, or backups in the public
-repository.
+To update the private database checkout later, run `git -C ../scmsm-db pull`.
+The private checkout stays outside the public repository, so its contents
+cannot be committed accidentally. Never push its database, credentials, or
+backups to `byfnoel/scmsm`.
