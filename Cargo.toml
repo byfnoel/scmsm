@@ -2,20 +2,44 @@
 name = "scmsm"
 version = "0.1.0"
 edition = "2024"
-author = "Francisco Noel"
+authors = ["Francisco Noel"]
 license = "Apache-2.0 OR MIT"
-description = "IoT Monitoring tool"
-readme = "README.md"
-homepage = "https://github.com/byfnoel/scmsm"
+description = "IoT Monitoring platform"
 repository = "https://github.com/byfnoel/scmsm"
-keywords = ["iot", "monitoring", "rust", "security"]
-
+keywords = [
+  "iot",
+  "monitoring",
+  "rust",
+  "security",
+  'hardware',
+  'embedded',
+  'raspberry pi',
+  'linux',
+]
 [dependencies]
 tracing = "0.1.44"
-tokio = "1.54.1"
-axum = "0.8.9"
+tracing-subscriber = "0.3"
+
+tower-http = { version = "0.6", features = ["cors", "fs"] }
+tokio = { version = "1", features = ["full"] }
+axum = { version = "0.8.9", features = ["ws"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sqlx = { version = "0.8", features = [
+  "runtime-tokio-rustls",
+  "sqlite",
+  "macros",
+] }
+argon2 = "0.6.0"
+chrono = { version = "0.4.45", features = ["serde"] }
+rand = "0.10.4"
+sha2 = "0.11.3"
+reqwest = { version = "0.12", default-features = false, features = [
+  "json",
+  "rustls-tls",
+] }
+futures-util = "0.3.34"
+uuid = { version = "1.29.3", features = ["v4"] }
+
+[target.'cfg(target_os = "linux")'.dependencies]
 rppal = { version = "0.22.1", features = ["hal"] }
-
-
-[build]
-target = "armv7-unknown-linux-gnueabihf"

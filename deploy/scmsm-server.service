@@ -1,0 +1,22 @@
+[Unit]
+Description=SCMSM Rust API and dashboard
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=scmsm
+Group=scmsm
+WorkingDirectory=/opt/scmsm
+EnvironmentFile=/etc/scmsm/scmsm.env
+ExecStart=/opt/scmsm/bin/scmsm
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/scmsm
+
+[Install]
+WantedBy=multi-user.target

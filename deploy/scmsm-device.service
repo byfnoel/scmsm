@@ -1,0 +1,23 @@
+[Unit]
+Description=SCMSM Rust IoT telemetry agent
+After=network-online.target scmsm-server.service
+Requires=scmsm-server.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=scmsm
+Group=scmsm
+SupplementaryGroups=gpio
+WorkingDirectory=/opt/scmsm
+EnvironmentFile=/etc/scmsm/scmsm.env
+ExecStart=/opt/scmsm/bin/scmsm-device
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+
+[Install]
+WantedBy=multi-user.target
