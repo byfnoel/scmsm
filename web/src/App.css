@@ -1,0 +1,313 @@
+:root {
+  font-family:
+    Inter,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+  color: #172c2a;
+  background: #fafbf9;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+button,
+input {
+  font: inherit;
+  color: black;
+}
+
+button,
+a {
+  cursor: pointer;
+}
+
+.app {
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+}
+
+.navbar {
+  height: 76px;
+  padding: 0 8%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #e9eeea;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: none;
+  background: none;
+  font-size: 21px;
+  font-weight: 750;
+  color: white;
+}
+
+.brand-icon {
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  background: #167f70;
+  color: white;
+  border-radius: 7px;
+}
+
+.navbar-title {
+  color: #167f70;
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: 1.5px;
+  color: white;
+}
+
+.navigation {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.navigation a,
+.login-button {
+  text-decoration: none;
+  color: #455b54;
+  font-size: 14px;
+  background: none;
+  border: none;
+}
+
+.primary-button,
+.secondary-button {
+  padding: 14px 22px;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.primary-button {
+  background: #167f70;
+  color: white;
+  border: 1px solid #167f70;
+}
+
+.primary-button:hover {
+  background: #11685c;
+}
+
+.nav-cta {
+  padding: 11px 19px;
+}
+
+.hero {
+  width: 84%;
+  margin: auto;
+  padding: 75px 0;
+}
+
+.hero-content {
+  max-width: 750px;
+  margin-bottom: 45px;
+}
+
+.eyebrow {
+  color: #167f70;
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: 1.5px;
+}
+
+.hero h1 {
+  font-size: clamp(38px, 5.5vw, 65px);
+  line-height: 1.12;
+  letter-spacing: -2.5px;
+  margin: 20px 0;
+  font-weight: 750;
+}
+
+.hero h1 span {
+  color: #167f70;
+}
+
+.hero p {
+  max-width: 570px;
+  color: #687870;
+  font-size: 17px;
+  line-height: 1.8;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.secondary-button {
+  border: 1px solid #dce4df;
+  background: transparent;
+  color: #263c36;
+}
+
+.hero-image {
+  height: 310px;
+  border-radius: 12px;
+  position: relative;
+  overflow: hidden;
+  background:
+    linear-gradient(0deg, rgba(10, 35, 30, 0.55), transparent),
+    url("https://images.unsplash.com/photo-1494412519320-aa613dfb7738?w=1600")
+      center 55% / cover;
+}
+
+.image-overlay {
+  position: absolute;
+  bottom: 22px;
+  left: 25px;
+  color: white;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.auth-container {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  padding: 55px 20px;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 420px;
+}
+
+.back-button {
+  background: none;
+  border: none;
+  color: #687870;
+  padding: 0;
+  margin-bottom: 45px;
+}
+
+.auth-heading {
+  margin-bottom: 30px;
+}
+
+.auth-heading h2 {
+  font-size: 34px;
+  letter-spacing: -1px;
+  margin: 12px 0;
+}
+
+.auth-heading p {
+  color: #687870;
+  font-size: 14px;
+}
+
+.auth-card form {
+  display: flex;
+  flex-direction: column;
+}
+
+.auth-card label {
+  font-size: 13px;
+  font-weight: 600;
+  margin: 17px 0 8px;
+}
+
+.auth-card input {
+  border: 1px solid #dce4df;
+  border-radius: 6px;
+  padding: 14px;
+  outline: none;
+  background: white;
+}
+
+.auth-card input:focus {
+  border-color: #167f70;
+}
+
+.submit-button {
+  margin-top: 25px;
+  width: 100%;
+}
+
+.form-error {
+  margin-top: 12px;
+  color: #b42318;
+  font-size: 13px;
+}
+
+.auth-footer {
+  margin-top: 25px;
+  text-align: center;
+  font-size: 13px;
+  color: #687870;
+}
+
+.auth-footer button {
+  background: none;
+  border: none;
+  color: #167f70;
+  font-weight: 700;
+}
+
+footer {
+  border-top: 1px solid #e9eeea;
+  padding: 22px 8%;
+  display: flex;
+  justify-content: space-between;
+  color: #89958e;
+  font-size: 12px;
+}
+
+@media (max-width: 650px) {
+  .navbar {
+    padding: 0 5%;
+  }
+
+  .navigation {
+    gap: 12px;
+  }
+
+  .navigation a,
+  .navbar-title {
+    display: none;
+  }
+
+  .hero {
+    width: 90%;
+    padding: 55px 0;
+  }
+
+  .hero h1 {
+    letter-spacing: -1.5px;
+  }
+
+  .hero-image {
+    height: 220px;
+  }
+
+  footer {
+    padding: 20px 5%;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+}
